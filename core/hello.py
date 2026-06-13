@@ -1,2 +1,12 @@
+from flytekit import task, workflow
+
+
+@task
 def hello_world():
-    print("Hello World!")
+    return "Hello World!"
+
+
+@workflow
+def hello_world_wf():
+    res = hello_world()
+    return res
